@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --surface-2: #f1ede6;
+      --border: rgba(28, 25, 23, 0.1);
+      --text: #1c1917;
+      --text-muted: #68625c;
+      --accent: #c05638;
+      --accent-hover: #a64428;
+      --accent-soft: rgba(192, 86, 56, 0.12);
+      --shadow-sm: 0 2px 10px rgba(24, 20, 16, 0.06);
+      --shadow-md: 0 12px 30px rgba(24, 20, 16, 0.12);
+      --shadow-lg: 0 24px 60px rgba(15, 12, 10, 0.28);
+      --radius-card: 18px;
+      --header-bg: rgba(248, 246, 242, 0.88);
+    }
+
+    [data-theme="dark"] {
+      --bg: #131211;
+      --surface: #1d1b19;
+      --surface-2: #272421;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f2ed;
+      --text-muted: #a69f96;
+      --accent: #d96b4b;
+      --accent-hover: #e57c5e;
+      --accent-soft: rgba(217, 107, 75, 0.18);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.7);
+      --header-bg: rgba(19, 18, 17, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Sticky Pinterest Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), #8e351e);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(192, 86, 56, 0.3);
+    }
+
+    .brand-text h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Search Pill */
+    .search-wrap {
+      flex: 1 1 280px;
+      position: relative;
+      max-width: 640px;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0 42px 0 44px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Header Controls */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .icon-pill {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-pill:hover {
+      background: var(--surface-2);
+      transform: translateY(-1px);
+    }
+
+    .icon-pill.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .count-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Filter Chips Strip */
+    .filter-strip {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 0 24px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: rgba(192, 86, 56, 0.35);
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Hero Intro Banner */
+    .intro-bar {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 20px 24px 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .intro-bar h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .intro-bar p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .status-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Pinterest Masonry Grid */
+    .gallery-container {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 14px 24px 64px;
+    }
+
+    .masonry-grid {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .masonry-col {
+      flex: 1 1 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Pin Card */
+    .pin-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease;
+      cursor: zoom-in;
+      animation: fadeUp 0.42s ease backwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .pin-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pin-media {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .pin-media img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+    }
+
+    .pin-card:hover .pin-media img,
+    .pin-card:focus-within .pin-media img,
+    .pin-card.is-open .pin-media img {
+      transform: scale(1.045);
+      filter: brightness(0.76);
+    }
+
+    /* Hover Overlay with Two Required Options: 3D Model & More Info */
+    .pin-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(
+        180deg,
+        rgba(15, 13, 11, 0.45) 0%,
+        rgba(15, 13, 11, 0.12) 45%,
+        rgba(15, 13, 11, 0.78) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+
+    .pin-card:hover .pin-overlay,
+    .pin-card:focus-within .pin-overlay,
+    .pin-card.is-open .pin-overlay {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .pin-overlay-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pin-cat-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.65);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pin-save-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1c1917;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .pin-save-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .pin-save-btn.saved {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .pin-overlay-center {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: stretch;
+      margin-top: auto;
+    }
+
+    .pin-hover-title {
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      line-height: 1.25;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pin-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pin-action-btn {
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+      padding: 0 12px;
+    }
+
+    .pin-action-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-3d {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(192, 86, 56, 0.45);
+    }
+
+    .btn-3d:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-info {
+      background: rgba(255, 255, 255, 0.95);
+      color: #1c1917;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .btn-info:hover {
+      background: #ffffff;
+    }
+
+    /* Subtle Pin Footer (Pinterest Caption Style) */
+    .pin-footer {
+      padding: 10px 13px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pin-footer-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pin-footer-res {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 72px 20px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 10, 9, 0.76);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-shell {
+      width: 100%;
+      max-width: 1180px;
+      max-height: 92vh;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      animation: modalPop 0.24s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 15;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.08);
+      background: var(--surface-2);
+    }
+
+    /* More Info Dossier Modal */
+    .info-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.9fr);
+      max-height: 92vh;
+    }
+
+    .info-image-pane {
+      background: #0f0e0d;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      max-height: 92vh;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .info-image-pane img {
+      max-width: 100%;
+      max-height: 84vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      cursor: zoom-in;
+    }
+
+    .info-image-pane img.zoomed {
+      transform: scale(1.65);
+      cursor: zoom-out;
+    }
+
+    .info-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(20, 18, 16, 0.72);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.16s, transform 0.16s;
+    }
+
+    .info-nav-btn:hover {
+      background: var(--accent);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .info-prev { left: 16px; }
+    .info-next { right: 16px; }
+
+    .info-hd-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.75);
+      color: #e7e5e4;
+      font-size: 0.74rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+
+    .info-details-pane {
+      padding: 28px 28px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .info-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .info-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      font-weight: 600;
+      padding-right: 34px;
+    }
+
+    .info-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .spec-box {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .spec-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .spec-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .palette-section h4,
+    .tags-section h4 {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .material-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .material-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag-item {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .info-footer-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1 1 160px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.18s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      flex: 1 1 140px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--border);
+    }
+
+    /* 3D Model Interactive Modal */
+    .model-modal-shell {
+      max-width: 1220px;
+      height: 88vh;
+    }
+
+    .model-header {
+      padding: 16px 64px 14px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .model-header-title h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .model-header-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .model-mode-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-tab.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(192, 86, 56, 0.35);
+    }
+
+    .model-stage {
+      position: relative;
+      flex: 1;
+      min-height: 360px;
+      overflow: hidden;
+      background: #161514;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .model-stage:active {
+      cursor: grabbing;
+    }
+
+    #viewer3dCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .model-hud-top {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+
+    .hud-pill {
+      pointer-events: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f5f2ed;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-thumb-ref {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 132px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      background: #000;
+      pointer-events: auto;
+    }
+
+    .hud-thumb-ref img {
+      display: block;
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+    }
+
+    .hud-thumb-ref span {
+      display: block;
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      color: #e7e5e4;
+      text-align: center;
+      background: rgba(18, 16, 14, 0.9);
+      font-weight: 600;
+    }
+
+    .model-controls-bar {
+      padding: 12px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .sun-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .sun-slider-wrap input[type="range"] {
+      accent-color: var(--accent);
+      width: 120px;
+      cursor: pointer;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .info-layout {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+      }
+      .info-image-pane {
+        max-height: 46vh;
+      }
+      .hud-thumb-ref {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner,
+      .filter-strip,
+      .intro-bar,
+      .gallery-container {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .pin-actions-row {
+        grid-template-columns: 1fr;
+      }
+      .model-modal-shell {
+        height: 92vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Pinterest Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand" id="resetAllBrand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V8l7-5 7 5v13"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>SAURAV RAWAT</h1>
+          <span>Architectural Project</span>
+        </div>
+      </a>
+
+      <div class="search-wrap">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="searchInput" class="search-input" type="text" placeholder="Search renders — villa, verandah, pool, jali, interior, aerial..." autocomplete="off" />
+        <button id="searchClear" class="search-clear" title="Clear search" aria-label="Clear search">&times;</button>
+      </div>
+
+      <div class="header-actions">
+        <button id="savedFilterBtn" class="icon-pill" title="Show saved pins">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+          </svg>
+          Saved <span id="savedCountBadge" class="count-badge">0</span>
+        </button>
+        <button id="densityToggleBtn" class="icon-pill" title="Toggle grid density">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span id="densityLabel">Cozy</span>
+        </button>
+        <button id="themeToggleBtn" class="icon-pill" title="Switch Light / Dark studio theme" aria-label="Toggle theme">
+          <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="filter-strip" id="categoryChips" aria-label="Render categories"></nav>
+  </header>
+
+  <section class="intro-bar">
+    <div>
+      <h2>Tropical Villas, Courtyard Estates &amp; Resort Renders</h2>
+    </div>
+    <div class="status-meta" id="resultsMeta">Showing 29 of 29 renders</div>
+  </section>
+
+  <!-- Pinterest Masonry Gallery -->
+  <main class="gallery-container">
+    <div id="masonryGrid" class="masonry-grid"></div>
+    <div id="emptyState" class="empty-state">
+      <h3>No matching architectural renders found</h3>
+      <p>Try clearing your search or selecting another category filter.</p>
+    </div>
+  </main>
+
+  <!-- MORE INFO MODAL -->
+  <div id="infoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modal-shell">
+      <button class="modal-close" id="closeInfoModal" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <div class="info-layout">
+        <div class="info-image-pane">
+          <img id="infoFullImg" src="" alt="" title="Click to toggle zoom" />
+          <button class="info-nav-btn info-prev" id="infoPrevBtn" title="Previous render" aria-label="Previous render">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="info-nav-btn info-next" id="infoNextBtn" title="Next render" aria-label="Next render">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <span class="info-hd-tag" id="infoHdBadge">Original High-Res</span>
+        </div>
+
+        <div class="info-details-pane">
+          <div>
+            <div class="info-kicker" id="infoKicker">Villa Exterior</div>
+            <h3 class="info-title" id="infoTitle">Render Title</h3>
+          </div>
+
+          <p class="info-desc" id="infoDesc"></p>
+
+          <div class="specs-grid">
+            <div class="spec-box">
+              <div class="spec-label">Resolution</div>
+              <div class="spec-val" id="specRes">—</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val" id="specRatio">—</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">Camera View</div>
+              <div class="spec-val" id="specView">—</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val" id="specFile">—</div>
+            </div>
+          </div>
+
+          <div class="palette-section">
+            <h4>Architectural Materials &amp; Palette</h4>
+            <div class="material-list" id="infoMaterials"></div>
+          </div>
+
+          <div class="tags-section">
+            <h4>Spatial Highlights</h4>
+            <div class="tag-cloud" id="infoTags"></div>
+          </div>
+
+          <div class="info-footer-actions">
+            <button class="btn-primary" id="infoTo3DBtn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+              </svg>
+              Launch 3D Model
+            </button>
+           
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3D MODEL VIEWER MODAL -->
+  <div id="modelModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modelTitle">
+    <div class="modal-shell model-modal-shell">
+      <button class="modal-close" id="closeModelModal" aria-label="Close 3D viewer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+
+      <div class="model-header">
+        <div class="model-header-title">
+          <h3 id="modelTitle">3D Architectural Massing</h3>
+          <p id="modelSubtitle">Drag to orbit 360° &bull; Scroll to zoom &bull; Switch modes below</p>
+        </div>
+
+        <div class="model-mode-tabs" id="modelModeTabs">
+          <button class="mode-tab active" data-mode="clay">Textured 3D Massing</button>
+          <button class="mode-tab" data-mode="wireframe">Blueprint CAD</button>
+          <button class="mode-tab" data-mode="relief">3D Render Relief</button>
+        </div>
+      </div>
+
+      <div class="model-stage" id="modelStage">
+        <canvas id="viewer3dCanvas"></canvas>
+
+        <div class="model-hud-top">
+          <span class="hud-pill" id="hudTypology">Typology: Villa</span>
+          <span class="hud-pill" id="hudCoords">Yaw 36° &bull; Pitch 24°</span>
+        </div>
+
+        <div class="hud-thumb-ref" title="Reference Render">
+          <img id="hudRefImg" src="" alt="Reference render" />
+          <span>Reference Render</span>
+        </div>
+      </div>
+
+      <div class="model-controls-bar">
+        <div class="control-group">
+          <button class="ctrl-btn active" id="autoRotateBtn">Auto-Orbit</button>
+          <button class="ctrl-btn" id="explodeRoofBtn">Explode Roof</button>
+          <button class="ctrl-btn" id="resetCamBtn">Reset Camera</button>
+          <label class="ctrl-btn" title="Drop or pick an .obj 3D file to preview inside this viewport">
+            Load .OBJ Model
+            <input type="file" id="objUploadInput" accept=".obj" hidden />
+          </label>
+        </div>
+
+        <div class="control-group">
+          <div class="sun-slider-wrap">
+            <span>Sun Hour:</span>
+            <input type="range" id="sunTimeSlider" min="6" max="20" step="0.2" value="14.5" />
+            <span id="sunTimeVal">14:30</span>
+          </div>
+          <button class="ctrl-btn" id="modelToInfoBtn">View Render Info</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ARCHITECTURAL RENDER CATALOG (All 29 images in c:\Users\Gods\Downloads\01)
+    // =========================================================================
+    const RENDERS = [
+      {
+        file: "P1.jpeg",
+        title: "Apartment — Main Entrance",
+        category: "Apartment Exteriors",
+        typology: "villa",
+        w: 2505, h: 2144, sizeMB: "11.5 MB",
+        view: "Three-Apartment Entry Elevation",
+        desc: "Four-level boutique tropical apartment building anchored by a laterite retaining plinth, perforated white jali ventilation core, tiered planter balconies, lap pool, and thatched poolside lounge pavilion.",
+        materials: [
+          { name: "Mangalore Terracotta", hex: "#9c523b" },
+          { name: "Warm Lime Stucco", hex: "#e8e0d2" },
+          { name: "Burma Teak", hex: "#6a432a" },
+          { name: "Tropical Foliage", hex: "#436339" }
+        ],
+        tags: ["Entrance Porch", "Oeil-de-Boeuf", "Bougainvillea", "Pitched Roof", "Tropical Villa"]
+      },
+      {
+        file: "P2.jpg",
+        title: "The Jali Residences — Pool & Cabana Panorama",
+        category: "Resort & Multi-Storey",
+        typology: "resort",
+        w: 3104, h: 1376, sizeMB: "8.1 MB",
+        view: "Wide Poolfront Elevation",
+        desc: "Four-level boutique tropical apartment building anchored by a laterite retaining plinth, perforated white jali ventilation core, tiered planter balconies, lap pool, and thatched poolside lounge pavilion.",
+        materials: [
+          { name: "Goan Laterite Plinth", hex: "#a65434" },
+          { name: "Perforated Jali Screen", hex: "#ece9e2" },
+          { name: "Clay Roof Tiles", hex: "#b45937" },
+          { name: "Turquoise Pool Mosaic", hex: "#2f859c" }
+        ],
+        tags: ["Jali Facade", "Laterite Terrace", "Pool Cabana", "Multi-Storey", "Resort Living"]
+      },
+      {
+        file: "P3.png",
+        title: "Courtyard Estate — Aerial Pool & Staircase",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 6323, h: 2733, sizeMB: "25.4 MB",
+        view: "Elevated Bird's-Eye Perspective",
+        desc: "High-detail aerial composition revealing the sculptural curved retaining wall, sweeping garden staircase down from an elevated infinity plunge pool, terraced lawn seating, and multi-wing terracotta roofs.",
+        materials: [
+          { name: "Exposed Stucco", hex: "#e5ded1" },
+          { name: "Terracotta Roof", hex: "#8e442f" },
+          { name: "Natural Flagstone", hex: "#888378" },
+          { name: "Infinity Water", hex: "#488f9e" }
+        ],
+        tags: ["Aerial View", "Curved Staircase", "Elevated Pool", "Garden Court", "Ultra-HD"]
+      },
+      {
+        file: "P4.jpeg",
+        title: "Sage Lime-Plaster Sanctuary Bath",
+        category: "Interiors",
+        typology: "interior",
+        w: 7433, h: 10000, sizeMB: "35.5 MB",
+        view: "Vertical Interior Vignette",
+        desc: "Serene heritage-inspired bathroom finished in olive-sage lime plaster, vaulted timber ceiling rafters, twin arched brass mirrors, curved walk-in shower partition, and patterned monochrome cement floor tiles.",
+        materials: [
+          { name: "Sage Lime Plaster", hex: "#76876d" },
+          { name: "Dark Teak Rafters", hex: "#4a3324" },
+          { name: "Patterned Cement Tile", hex: "#2c312e" },
+          { name: "Brushed Brass", hex: "#b99352" }
+        ],
+        tags: ["Lime Plaster", "Arched Mirrors", "Cement Tile", "Timber Rafters", "Portrait 7K"]
+      },
+      {
+        file: "P5.png",
+        title: "Upper Timber Verandah & Wicker Lounge",
+        category: "Verandah & Balcony",
+        typology: "verandah",
+        w: 3135, h: 1280, sizeMB: "9.1 MB",
+        view: "One-Point Balcony Perspective",
+        desc: "Deep shaded upper-level gallery with turned teak balustrade, exposed timber roof rafters, dark slate flooring, and woven rattan armchairs overlooking the garden pool and coconut palms.",
+        materials: [
+          { name: "Turned Teakwood", hex: "#7c4b2a" },
+          { name: "Honed Kota Slate", hex: "#3d4245" },
+          { name: "Woven Rattan", hex: "#b58d5b" },
+          { name: "Palm Canopy", hex: "#4b6e35" }
+        ],
+        tags: ["Timber Balustrade", "Wicker Furniture", "Exposed Rafters", "Pool Overlook", "Panoramic"]
+      },
+      {
+        file: "P6.png",
+        title: "Ochre Tadelakt & Travertine Shower Suite",
+        category: "Interiors",
+        typology: "interior",
+        w: 7333, h: 10025, sizeMB: "44.1 MB",
+        view: "Vertical Interior Perspective",
+        desc: "Sun-drenched Mediterranean-tropical bathroom featuring warm terracotta-ochre ceiling plaster, organic curved tadelakt shower enclosure, floating stone vanity, and crisp shadow play across natural stone floors.",
+        materials: [
+          { name: "Ochre Lime Wash", hex: "#c78548" },
+          { name: "Warm Tadelakt", hex: "#dfd2be" },
+          { name: "Honed Travertine", hex: "#b7aa97" },
+          { name: "Timber Louver Door", hex: "#623d28" }
+        ],
+        tags: ["Curved Shower", "Tadelakt Plaster", "Sunlit Shadows", "Stone Vanity", "Portrait 7K"]
+      },
+      {
+        file: "P7.png",
+        title: "Poolfront Colonnade — Symmetrical Elevation",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2400, h: 1792, sizeMB: "9.6 MB",
+        view: "Direct Rear Facade",
+        desc: "Balanced axial view across the lap pool toward four classical white columns supporting a full-width timber-railed upper verandah, paired with sage-green French doors and brick-paver pool coping.",
+        materials: [
+          { name: "Tuscan Stucco Columns", hex: "#eae4d8" },
+          { name: "Sage French Doors", hex: "#6d8464" },
+          { name: "Herringbone Brick Deck", hex: "#a96045" },
+          { name: "Terracotta Roof", hex: "#944e39" }
+        ],
+        tags: ["Axial Symmetry", "Tuscan Columns", "French Doors", "Brick Pool Deck", "Two-Storey"]
+      },
+      {
+        file: "P8.png",
+        title: "Indoor-Outdoor Living Salon & Lap Pool",
+        category: "Verandah & Balcony",
+        typology: "verandah",
+        w: 3135, h: 1280, sizeMB: "7.7 MB",
+        view: "Interior Threshold Panorama",
+        desc: "Breezy bi-fold timber-and-glass doors swing open from the cane-furnished living room directly onto a colonnaded slate terrace, manicured lawn, and shimmering turquoise pool.",
+        materials: [
+          { name: "Teak Bi-Fold Doors", hex: "#8e5a36" },
+          { name: "Sheer Linen Drapes", hex: "#eeeae0" },
+          { name: "Cane Armchairs", hex: "#a47a52" },
+          { name: "Slate Terrace", hex: "#5a6368" }
+        ],
+        tags: ["Bi-Fold Doors", "Indoor-Outdoor", "Cane Furniture", "Pool Vista", "Living Room"]
+      },
+      {
+        file: "P9.png",
+        title: "Grand Hacienda Courtyard — Bell Tower Wing",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2752, h: 1536, sizeMB: "7.1 MB",
+        view: "Frontal Estate Elevation",
+        desc: "Expansive multi-level estate elevation showcasing a pitched clay-tile entry loggia, recessed wooden balconies with flower boxes, arched twin openings, and a slender corner lookout tower.",
+        materials: [
+          { name: "Chalk Lime Stucco", hex: "#e6e2d8" },
+          { name: "Barrel Clay Tiles", hex: "#9b5c43" },
+          { name: "Stone Cobble Forecourt", hex: "#7e7d75" },
+          { name: "Teak Trim", hex: "#5b3b28" }
+        ],
+        tags: ["Lookout Tower", "Flower Boxes", "Arched Loggia", "Grand Facade", "Courtyard"]
+      },
+      {
+        file: "P10.png",
+        title: "Poolside Spiral Staircase & Timber Balcony",
+        category: "Pool & Terraces",
+        typology: "villa",
+        w: 1684, h: 2528, sizeMB: "7.8 MB",
+        view: "Vertical Poolside Framing",
+        desc: "Dramatic vertical composition highlighting the exterior spiral staircase wrapping around the villa corner, leading from the shaded poolside colonnade up to the timber-decked master balcony.",
+        materials: [
+          { name: "Plaster Stair Core", hex: "#e5ded2" },
+          { name: "Wrought Railings", hex: "#3d3935" },
+          { name: "Timber Verandah", hex: "#7c4e31" },
+          { name: "Pool Water", hex: "#4a9bb0" }
+        ],
+        tags: ["Spiral Staircase", "Vertical Frame", "Master Balcony", "Poolside", "Golden Sun"]
+      },
+      {
+        file: "P11.jpeg",
+        title: "Poolside Daybed & Garden Pavilion Vista",
+        category: "Pool & Terraces",
+        typology: "verandah",
+        w: 1280, h: 904, sizeMB: "0.25 MB",
+        view: "Eye-Level Lounge Perspective",
+        desc: "Lifestyle perspective from twin woven daybeds and a candlelit timber coffee table looking straight down the brick-edged lap pool toward a gabled open-air garden pavilion and forested hills.",
+        materials: [
+          { name: "Terracotta Brick Paving", hex: "#9f513c" },
+          { name: "Linen Daybeds", hex: "#ddd5c7" },
+          { name: "Teak Pavilion Truss", hex: "#5a3d2b" },
+          { name: "Tropical Birds-of-Paradise", hex: "#497036" }
+        ],
+        tags: ["Garden Pavilion", "Poolside Lounge", "Brick Coping", "Hill Backdrop", "Resort Mood"]
+      },
+      {
+        file: "P12.png",
+        title: "Terracotta Clerestory & Arched Mirror Bath",
+        category: "Interiors",
+        typology: "interior",
+        w: 1760, h: 2406, sizeMB: "7.9 MB",
+        view: "Portrait Interior Study",
+        desc: "Warm boutique spa bathroom combining a terracotta-toned upper soffit, sculpted plaster walk-in shower divider, rustic timber vanity shelf, and soft morning daylight from a casement window.",
+        materials: [
+          { name: "Burnt Sienna Soffit", hex: "#b86b3f" },
+          { name: "Sculpted Plaster", hex: "#e2d7c7" },
+          { name: "Natural Pebble Floor", hex: "#9c8f7d" },
+          { name: "Live-Edge Timber", hex: "#7b5336" }
+        ],
+        tags: ["Walk-In Shower", "Warm Soffit", "Boutique Spa", "Arched Mirror", "Interior"]
+      },
+      {
+        file: "P13.png",
+        title: "Triple-Arched Poolside Loggia",
+        category: "Pool & Terraces",
+        typology: "courtyard",
+        w: 2346, h: 1824, sizeMB: "7.7 MB",
+        view: "Poolside Arcade Elevation",
+        desc: "Graceful triple-arch ground loggia opening onto pool loungers and sun-dappled lawn, topped by a recessed timber-railed upper verandah and cascading hanging vines.",
+        materials: [
+          { name: "Arched Lime Masonry", hex: "#e7e0d4" },
+          { name: "Teak Balustrade", hex: "#774d32" },
+          { name: "Slate Loggia Floor", hex: "#505457" },
+          { name: "Pool Turquoise", hex: "#3e8ea3" }
+        ],
+        tags: ["Triple Arcade", "Pool Loungers", "Hanging Vines", "Upper Gallery", "Classical"]
+      },
+      {
+        file: "P14.jpeg",
+        title: "Central Arch Brick & Jali Apartment Facade",
+        category: "Resort & Multi-Storey",
+        typology: "resort",
+        w: 1600, h: 1117, sizeMB: "0.46 MB",
+        view: "Symmetrical Street Elevation",
+        desc: "Four-storey tropical residence organized around a warm terracotta-brick arched central stairwell bay, flanked by twin white geometric jali screens and cantilevered balconies.",
+        materials: [
+          { name: "Exposed Red Brick", hex: "#9d4e38" },
+          { name: "Geometric Jali Screen", hex: "#eae6de" },
+          { name: "Wrought Balconies", hex: "#2d2a28" },
+          { name: "Clay Roof Tiles", hex: "#aa573c" }
+        ],
+        tags: ["Brick Arch Core", "Jali Lattice", "Four-Storey", "Symmetrical", "Boutique Living"]
+      },
+      {
+        file: "P15.png",
+        title: "Garden Poolside Villa — Direct Elevation",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2400, h: 1792, sizeMB: "9.0 MB",
+        view: "Straight Rear Elevation",
+        desc: "Crisp architectural elevation of the pool-facing villa facade, detailing the proportions of the lower Tuscan colonnade, upper timber eaves, and lush tropical palm framing.",
+        materials: [
+          { name: "Ivory Stucco", hex: "#ebe5da" },
+          { name: "Sage Door Frames", hex: "#718769" },
+          { name: "Timber Columns", hex: "#6a452d" },
+          { name: "Terracotta Roof", hex: "#924d38" }
+        ],
+        tags: ["Rear Elevation", "Proportion Study", "Colonnade", "Timber Eaves", "Pool"]
+      },
+      {
+        file: "P16.png",
+        title: "Casa Solis — Garden Lawn & Entry Study",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2505, h: 2144, sizeMB: "11.4 MB",
+        view: "Three-Quarter Garden Entry",
+        desc: "Alternate lighting and landscaping study of the entrance pavilion with stone stepping-stone path, lush monstera borders, circular feature window, and arched casement windows.",
+        materials: [
+          { name: "Lime Plaster", hex: "#e7dfd2" },
+          { name: "Mangalore Tile", hex: "#9a503a" },
+          { name: "Bougainvillea Magenta", hex: "#b82475" },
+          { name: "Garden Lawn", hex: "#506d38" }
+        ],
+        tags: ["Entry Pavilion", "Stepping Stones", "Arched Windows", "Lush Foliage", "Villa"]
+      },
+      {
+        file: "P17.png",
+        title: "Courtyard Estate — Corner Entry & Compound Wall",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2668, h: 1600, sizeMB: "7.4 MB",
+        view: "Three-Quarter Street Perspective",
+        desc: "Dynamic perspective of the courtyard estate showing the sculptural entry screen wall, covered verandah arcade, upper timber balcony, and stepped bell-gable tower.",
+        materials: [
+          { name: "Whitewashed Stucco", hex: "#e7e2d9" },
+          { name: "Clay Roof Tiles", hex: "#95503a" },
+          { name: "Stone Driveway", hex: "#76756d" },
+          { name: "Teak Railings", hex: "#664028" }
+        ],
+        tags: ["Compound Wall", "Bell Gable", "Three-Quarter", "Courtyard Villa", "Verandah"]
+      },
+      {
+        file: "P18.png",
+        title: "South Wing Panorama & Pergola Terrace",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 3214, h: 1312, sizeMB: "7.6 MB",
+        view: "Wide Panoramic Elevation",
+        desc: "Sweeping wide-angle render uniting the circular-windowed villa entrance, shuttered Juliet balconies, shaded window canopies, and a timber pergola garden terrace on the right.",
+        materials: [
+          { name: "Cream Stucco", hex: "#e8e1d5" },
+          { name: "Timber Pergola", hex: "#6b472f" },
+          { name: "Wrought Juliet Rails", hex: "#383532" },
+          { name: "Terracotta Canopies", hex: "#964f3a" }
+        ],
+        tags: ["Panorama", "Garden Pergola", "Juliet Balconies", "Window Canopies", "Wide Angle"]
+      },
+      {
+        file: "P19.png",
+        title: "Corner Verandah Villa & Outdoor Kitchen",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2498, h: 1600, sizeMB: "7.7 MB",
+        view: "Three-Quarter Garden Perspective",
+        desc: "View from the lawn and timber dining pergola toward the wrap-around upper corner verandah, terracotta-tiled awnings, and shaded ground terrace.",
+        materials: [
+          { name: "Off-White Plaster", hex: "#e6dfd4" },
+          { name: "Clay Tile Roof", hex: "#924d38" },
+          { name: "Teak Corner Post", hex: "#6d452c" },
+          { name: "Stone Pavers", hex: "#858177" }
+        ],
+        tags: ["Corner Verandah", "Outdoor Dining", "Window Awnings", "Garden Lawn", "Villa"]
+      },
+      {
+        file: "P20.png",
+        title: "West Wing — Shuttered Windows & Pool Edge",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 3048, h: 1312, sizeMB: "8.7 MB",
+        view: "Wide Side-to-Rear Perspective",
+        desc: "Elongated side facade pierced by terracotta-hooded casement windows and wrought-iron Juliet balconies, terminating in the two-storey colonnaded pool terrace.",
+        materials: [
+          { name: "Warm Stucco", hex: "#e9e2d6" },
+          { name: "Terracotta Hoods", hex: "#934b35" },
+          { name: "Pool Deck Brick", hex: "#a25941" },
+          { name: "Teak Gallery", hex: "#6e462d" }
+        ],
+        tags: ["West Wing", "Window Hoods", "Pool Edge", "Panoramic", "Colonnade"]
+      },
+      {
+        file: "P21.png",
+        title: "Poolside Spiral Wing & Verandah Gallery",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2498, h: 1600, sizeMB: "7.8 MB",
+        view: "Poolside Corner Perspective",
+        desc: "Diagonal view across the swimming pool emphasizing the curved exterior stair connecting the pool colonnade with the sheltered upper verandah and projecting right wing.",
+        materials: [
+          { name: "Lime Wash", hex: "#e5ded2" },
+          { name: "Curved Stair", hex: "#d6cec1" },
+          { name: "Terracotta Roof", hex: "#8c4835" },
+          { name: "Turquoise Pool", hex: "#4392a6" }
+        ],
+        tags: ["Spiral Stair", "Pool Reflection", "Corner Wing", "Verandah", "Colonial"]
+      },
+      {
+        file: "P22.png",
+        title: "Garden Pergola & Tropical Side Facade",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2666, h: 1600, sizeMB: "7.9 MB",
+        view: "Three-Quarter Side Elevation",
+        desc: "Soft morning light across the villa's multi-bay side facade, showcasing cascading foliage over the timber pergola, deep overhanging eaves, and rhythmic window awnings.",
+        materials: [
+          { name: "Matte Stucco", hex: "#e4ddd1" },
+          { name: "Mangalore Roof", hex: "#8e4a37" },
+          { name: "Pergola Timber", hex: "#66422c" },
+          { name: "Tropical Shrubs", hex: "#4b6a37" }
+        ],
+        tags: ["Side Facade", "Pergola", "Overhanging Eaves", "Morning Light", "Villa"]
+      },
+      {
+        file: "P23.png",
+        title: "East Colonnade & Bougainvillea Balcony",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2766, h: 1927, sizeMB: "13.0 MB",
+        view: "Three-Quarter East Perspective",
+        desc: "Lushly framed architectural render featuring Tuscan ground columns, classical turned upper balustrades, crimson bougainvillea climbing the facade, and rhythmic gabled dormers.",
+        materials: [
+          { name: "Alabaster Plaster", hex: "#ebe5d9" },
+          { name: "Classical Baluster", hex: "#dcd4c6" },
+          { name: "Bougainvillea", hex: "#bf2c6d" },
+          { name: "Clay Tiles", hex: "#944d38" }
+        ],
+        tags: ["East Elevation", "Balustrades", "Bougainvillea", "Tuscan Columns", "High-Res"]
+      },
+      {
+        file: "P24.png",
+        title: "West Gable — Arched Clerestory & Wrap Porch",
+        category: "Villa Exteriors",
+        typology: "villa",
+        w: 2752, h: 1536, sizeMB: "10.7 MB",
+        view: "Side Gable Perspective",
+        desc: "Architectural study of the stepped western gable wall accented with five rhythmic arched clerestory vents, curved parapet wing, and wrap-around colonnaded porch.",
+        materials: [
+          { name: "Stepped Parapet", hex: "#e5ded1" },
+          { name: "Terracotta Roof", hex: "#914c37" },
+          { name: "Timber Railings", hex: "#6e462d" },
+          { name: "Garden Palms", hex: "#4b6b37" }
+        ],
+        tags: ["Stepped Gable", "Clerestory Vents", "Wrap Porch", "Colonial", "Side View"]
+      },
+      {
+        file: "P25.png",
+        title: "Multi-Level Courtyard Estate — Terrace View",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2668, h: 1600, sizeMB: "8.3 MB",
+        view: "Three-Quarter Courtyard Perspective",
+        desc: "Tiered estate composition featuring a double-height timber-framed upper terrace pavilion, cantilevered wooden balconies, arched ground openings, and stone courtyard paving.",
+        materials: [
+          { name: "Limestone Plaster", hex: "#e6e0d5" },
+          { name: "Timber Terrace Frame", hex: "#6b452c" },
+          { name: "Clay Roof", hex: "#95503a" },
+          { name: "Flagstone Court", hex: "#85847b" }
+        ],
+        tags: ["Upper Pavilion", "Stepped Massing", "Courtyard", "Stone Paving", "Timber Deck"]
+      },
+      {
+        file: "P26.jpeg",
+        title: "Poolfront Villa — Golden Light & Palms",
+        category: "Pool & Terraces",
+        typology: "villa",
+        w: 1280, h: 781, sizeMB: "0.20 MB",
+        view: "Diagonal Poolside Perspective",
+        desc: "Vibrant diagonal view capturing the shimmering blue pool, brick sun deck with twin loungers, lower Tuscan colonnade, and sheltered upper teak verandah bathed in tropical sunlight.",
+        materials: [
+          { name: "Cream Plaster", hex: "#e5ded1" },
+          { name: "Brick Sun Deck", hex: "#9c4e39" },
+          { name: "Teak Verandah", hex: "#69422a" },
+          { name: "Azure Pool", hex: "#357f97" }
+        ],
+        tags: ["Poolside", "Sun Loungers", "Diagonal View", "Tropical Villa", "Brick Deck"]
+      },
+      {
+        file: "P27.jpeg",
+        title: "Three-Storey Jali Screen Garden Wing",
+        category: "Resort & Multi-Storey",
+        typology: "resort",
+        w: 1600, h: 1117, sizeMB: "0.42 MB",
+        view: "Garden Walkway Elevation",
+        desc: "Closer architectural study of the tropical apartment facade showing planter boxes brimming with blooms, vertical geometric jali screen, arched side stair gallery, and clipped hedges.",
+        materials: [
+          { name: "White Jali Lattice", hex: "#efece6" },
+          { name: "Terracotta Roof", hex: "#a2543a" },
+          { name: "Dark Steel Rails", hex: "#2f2d2b" },
+          { name: "Cobble Walkway", hex: "#8d8c86" }
+        ],
+        tags: ["Jali Screen", "Planter Boxes", "Garden Path", "Multi-Storey", "Resort"]
+      },
+      {
+        file: "P28.jpeg",
+        title: "Single-Storey Colonnade & Arched Courtyard",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1428, sizeMB: "1.48 MB",
+        view: "Three-Quarter Wing Perspective",
+        desc: "Low-slung colonnaded guest wing linking effortlessly into a two-storey arched courtyard residence with pitched clay-tile roofs, magenta bougainvillea, and sculpted lawn.",
+        materials: [
+          { name: "Lime Stucco", hex: "#e7e1d6" },
+          { name: "Terracotta Tiles", hex: "#99523c" },
+          { name: "Arched Colonnade", hex: "#dfd7c9" },
+          { name: "Bougainvillea", hex: "#c32e72" }
+        ],
+        tags: ["Guest Wing", "Arcade", "Single-Storey Link", "Courtyard", "Heritage"]
+      },
+      {
+        file: "P29.png",
+        title: "Arched Courtyard Pavilion & Timber Lattice",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1572, sizeMB: "1.64 MB",
+        view: "Frontal Wing Elevation",
+        desc: "Frontal elevation revealing deep shadowed ground arches, an upper enclosed timber-lattice gallery, side veranda colonnade, and warm interior glow through arched glazed doors.",
+        materials: [
+          { name: "Warm White Stucco", hex: "#e6dfd3" },
+          { name: "Timber Latticework", hex: "#71482e" },
+          { name: "Clay Roof", hex: "#944e39" },
+          { name: "Interior Warmth", hex: "#d6a468" }
+        ],
+        tags: ["Timber Lattice", "Shadowed Arches", "Pavilion", "Courtyard", "Warm Glow"]
+      },
+       {
+        file: "P30.png",
+        title: "Arched Courtyard Pavilion & Timber Lattice",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1572, sizeMB: "1.64 MB",
+        view: "Frontal Wing Elevation",
+        desc: "Frontal elevation revealing deep shadowed ground arches, an upper enclosed timber-lattice gallery, side veranda colonnade, and warm interior glow through arched glazed doors.",
+        materials: [
+          { name: "Warm White Stucco", hex: "#e6dfd3" },
+          { name: "Timber Latticework", hex: "#71482e" },
+          { name: "Clay Roof", hex: "#944e39" },
+          { name: "Interior Warmth", hex: "#d6a468" }
+        ],
+        tags: ["Timber Lattice", "Shadowed Arches", "Pavilion", "Courtyard", "Warm Glow"]
+      },
+      {
+        file: "P31.png",
+        title: "Arched Courtyard Pavilion & Timber Lattice",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1572, sizeMB: "1.64 MB",
+        view: "Frontal Wing Elevation",
+        desc: "Frontal elevation revealing deep shadowed ground arches, an upper enclosed timber-lattice gallery, side veranda colonnade, and warm interior glow through arched glazed doors.",
+        materials: [
+          { name: "Warm White Stucco", hex: "#e6dfd3" },
+          { name: "Timber Latticework", hex: "#71482e" },
+          { name: "Clay Roof", hex: "#944e39" },
+          { name: "Interior Warmth", hex: "#d6a468" }
+        ],
+        tags: ["Timber Lattice", "Shadowed Arches", "Pavilion", "Courtyard", "Warm Glow"]
+      },
+         {
+        file: "P32.png",
+        title: "Arched Courtyard Pavilion & Timber Lattice",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1572, sizeMB: "1.64 MB",
+        view: "Frontal Wing Elevation",
+        desc: "Frontal elevation revealing deep shadowed ground arches, an upper enclosed timber-lattice gallery, side veranda colonnade, and warm interior glow through arched glazed doors.",
+        materials: [
+          { name: "Warm White Stucco", hex: "#e6dfd3" },
+          { name: "Timber Latticework", hex: "#71482e" },
+          { name: "Clay Roof", hex: "#944e39" },
+          { name: "Interior Warmth", hex: "#d6a468" }
+        ],
+        tags: ["Timber Lattice", "Shadowed Arches", "Pavilion", "Courtyard", "Warm Glow"]
+      },
+       {
+        file: "P33.JPEG",
+        title: "Arched Courtyard Pavilion & Timber Lattice",
+        category: "Courtyard Estates",
+        typology: "courtyard",
+        w: 2560, h: 1572, sizeMB: "1.64 MB",
+        view: "Frontal Wing Elevation",
+        desc: "Frontal elevation revealing deep shadowed ground arches, an upper enclosed timber-lattice gallery, side veranda colonnade, and warm interior glow through arched glazed doors.",
+        materials: [
+          { name: "Warm White Stucco", hex: "#e6dfd3" },
+          { name: "Timber Latticework", hex: "#71482e" },
+          { name: "Clay Roof", hex: "#944e39" },
+          { name: "Interior Warmth", hex: "#d6a468" }
+        ],
+        tags: ["Timber Lattice", "Shadowed Arches", "Pavilion", "Courtyard", "Warm Glow"]
+      },
+    ];
+
+    const CATEGORIES = [
+      "All Renders",
+      "Villa Exteriors",
+      "Courtyard Estates",
+      "Pool & Terraces",
+      "Verandah & Balcony",
+      "Interiors",
+      "Resort & Multi-Storey"
+    ];
+
+    // =========================================================================
+    // 2. STATE & HELPERS
+    // =========================================================================
+    const state = {
+      category: "All Renders",
+      search: "",
+      savedOnly: false,
+      dense: false,
+      dark: false,
+      saved: new Set(JSON.parse(localStorage.getItem("archpin_saved") || "[]")),
+      activeIndex: 0,
+      filteredIndices: []
+    };
+
+    const thumbPath = (file) => "./assets/thumbs/" + encodeURIComponent(file.replace(/\.[^.]+$/, "") + ".jpg");
+    const origPath = (file) => "./" + encodeURIComponent(file);
+
+    const el = (id) => document.getElementById(id);
+    const masonryGrid = el("masonryGrid");
+    const emptyState = el("emptyState");
+    const resultsMeta = el("resultsMeta");
+
+    function savePinsToStorage() {
+      localStorage.setItem("archpin_saved", JSON.stringify([...state.saved]));
+      el("savedCountBadge").textContent = state.saved.size;
+    }
+
+    function getColumnCount() {
+      const w = window.innerWidth;
+      if (state.dense) {
+        if (w >= 1450) return 5;
+        if (w >= 1120) return 4;
+        if (w >= 760) return 3;
+        if (w >= 480) return 2;
+        return 1;
+      }
+      if (w >= 1440) return 4;
+      if (w >= 1020) return 3;
+      if (w >= 620) return 2;
+      return 1;
+    }
+
+    // =========================================================================
+    // 3. RENDER CATEGORY CHIPS & PINTEREST MASONRY GRID
+    // =========================================================================
+    function renderCategoryChips() {
+      const wrap = el("categoryChips");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const count = cat === "All Renders"
+          ? RENDERS.length
+          : RENDERS.filter((r) => r.category === cat).length;
+        const btn = document.createElement("button");
+        btn.className = "chip" + (state.category === cat ? " active" : "");
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          state.category = cat;
+          renderCategoryChips();
+          renderMasonry();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getFilteredIndices() {
+      const q = state.search.trim().toLowerCase();
+      const out = [];
+      RENDERS.forEach((r, idx) => {
+        if (state.category !== "All Renders" && r.category !== state.category) return;
+        if (state.savedOnly && !state.saved.has(r.file)) return;
+        if (q) {
+          const hay = [
+            r.title, r.category, r.desc, r.view, r.file,
+            ...r.tags, ...r.materials.map((m) => m.name)
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return;
+        }
+        out.push(idx);
+      });
+      return out;
+    }
+
+    function renderMasonry() {
+      const indices = getFilteredIndices();
+      state.filteredIndices = indices;
+
+      resultsMeta.textContent = `Showing ${indices.length} of ${RENDERS.length} renders`;
+      masonryGrid.innerHTML = "";
+
+      if (indices.length === 0) {
+        emptyState.classList.add("visible");
+        return;
+      }
+      emptyState.classList.remove("visible");
+
+      const colCount = getColumnCount();
+      const cols = [];
+      const colHeights = new Array(colCount).fill(0);
+
+      for (let c = 0; c < colCount; c++) {
+        const colDiv = document.createElement("div");
+        colDiv.className = "masonry-col";
+        masonryGrid.appendChild(colDiv);
+        cols.push(colDiv);
+      }
+
+      indices.forEach((idx, order) => {
+        const r = RENDERS[idx];
+        // Balance columns using actual image aspect ratio (shortest column first, like Pinterest!)
+        let minCol = 0;
+        for (let c = 1; c < colCount; c++) {
+          if (colHeights[c] < colHeights[minCol]) minCol = c;
+        }
+        const normalizedH = r.h / r.w;
+        colHeights[minCol] += normalizedH + 0.16;
+
+        const card = document.createElement("article");
+        card.className = "pin-card";
+        card.tabIndex = 0;
+        card.style.animationDelay = `${Math.min(order * 24, 320)}ms`;
+        const isSaved = state.saved.has(r.file);
+
+        card.innerHTML = `
+          <div class="pin-media">
+            <img
+              src="${thumbPath(r.file)}"
+              alt="${r.title}"
+              width="${r.w}"
+              height="${r.h}"
+              loading="lazy"
+              decoding="async"
+              onerror="this.onerror=null;this.src='${origPath(r.file)}'"
+            />
+            <div class="pin-overlay">
+              <div class="pin-overlay-top">
+                <span class="pin-cat-badge">${r.category}</span>
+                <button class="pin-save-btn ${isSaved ? "saved" : ""}" data-action="save" title="${isSaved ? "Remove from Saved" : "Save Pin"}" aria-label="Save pin">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="pin-overlay-center">
+                <div class="pin-hover-title">${r.title}</div>
+                <div class="pin-actions-row">
+                  <button class="pin-action-btn btn-3d" data-action="3d">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                      <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+                    </svg>
+                    3D Model
+                  </button>
+                  <button class="pin-action-btn btn-info" data-action="info">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+                    </svg>
+                    More Info
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="pin-footer">
+            <span class="pin-footer-title">${r.title}</span>
+            <span class="pin-footer-res">${r.w}&times;${r.h}</span>
+          </div>
+        `;
+
+        card.addEventListener("click", (e) => {
+          const actionBtn = e.target.closest("[data-action]");
+          if (actionBtn) {
+            e.stopPropagation();
+            const act = actionBtn.dataset.action;
+            if (act === "save") {
+              toggleSave(r.file, actionBtn);
+            } else if (act === "3d") {
+              open3DModal(idx);
+            } else if (act === "info") {
+              openInfoModal(idx);
+            }
+            return;
+          }
+          // Touch fallback: first tap reveals options on touch devices; desktop click opens More Info
+          if (window.matchMedia("(hover: none)").matches && !card.classList.contains("is-open")) {
+            document.querySelectorAll(".pin-card.is-open").forEach((c) => c.classList.remove("is-open"));
+            card.classList.add("is-open");
+          } else {
+            openInfoModal(idx);
+          }
+        });
+
+        cols[minCol].appendChild(card);
+      });
+    }
+
+    function toggleSave(file, btn) {
+      if (state.saved.has(file)) {
+        state.saved.delete(file);
+        btn.classList.remove("saved");
+        btn.querySelector("svg").setAttribute("fill", "none");
+      } else {
+        state.saved.add(file);
+        btn.classList.add("saved");
+        btn.querySelector("svg").setAttribute("fill", "currentColor");
+      }
+      savePinsToStorage();
+      if (state.savedOnly) renderMasonry();
+    }
+
+    // =========================================================================
+    // 4. MORE INFO MODAL LOGIC
+    // =========================================================================
+    const infoModal = el("infoModal");
+    const infoFullImg = el("infoFullImg");
+
+    function openInfoModal(idx) {
+      state.activeIndex = idx;
+      const r = RENDERS[idx];
+
+      infoFullImg.classList.remove("zoomed");
+      // Show fast thumbnail first, then upgrade seamlessly to original full-res file
+      infoFullImg.src = thumbPath(r.file);
+      const hiRes = new Image();
+      hiRes.onload = () => {
+        if (state.activeIndex === idx) infoFullImg.src = hiRes.src;
+      };
+      hiRes.src = origPath(r.file);
+
+      infoFullImg.alt = r.title;
+      el("infoKicker").textContent = r.category;
+      el("infoTitle").textContent = r.title;
+      el("infoDesc").textContent = r.desc;
+      el("specRes").textContent = `${r.w} × ${r.h} px`;
+      el("specRatio").textContent = `${(r.w / r.h).toFixed(2)} : 1`;
+      el("specView").textContent = r.view;
+      el("infoHdBadge").textContent = `${r.w} × ${r.h} • ${r.sizeMB}`;
+
+      el("infoMaterials").innerHTML = r.materials.map((m) => `
+        <span class="material-chip">
+          <span class="swatch" style="background:${m.hex}"></span>
+          ${m.name}
+        </span>
+      `).join("");
+
+      el("infoTags").innerHTML = r.tags.map((t) => `<span class="tag-item">#${t}</span>`).join("");
+
+
+
+      infoModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeInfoModal() {
+      infoModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function stepInfoRender(dir) {
+      const list = state.filteredIndices.length ? state.filteredIndices : RENDERS.map((_, i) => i);
+      const pos = list.indexOf(state.activeIndex);
+      const nextPos = (pos + dir + list.length) % list.length;
+      openInfoModal(list[nextPos]);
+    }
+
+    infoFullImg.addEventListener("click", () => infoFullImg.classList.toggle("zoomed"));
+    el("closeInfoModal").addEventListener("click", closeInfoModal);
+    el("infoPrevBtn").addEventListener("click", () => stepInfoRender(-1));
+    el("infoNextBtn").addEventListener("click", () => stepInfoRender(1));
+    el("infoTo3DBtn").addEventListener("click", () => {
+      closeInfoModal();
+      open3DModal(state.activeIndex);
+    });
+    infoModal.addEventListener("click", (e) => {
+      if (e.target === infoModal) closeInfoModal();
+    });
+
+    // =========================================================================
+    // 5. SELF-CONTAINED INTERACTIVE 3D ARCHITECTURAL ENGINE (Zero CDN Required)
+    // =========================================================================
+    const modelModal = el("modelModal");
+    const canvas = el("viewer3dCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const viewer = {
+      open: false,
+      yaw: 0.62,
+      pitch: 0.42,
+      zoom: 1.05,
+      autoRotate: true,
+      explode: 0,
+      explodeTarget: 0,
+      mode: "clay", // 'clay' | 'wireframe' | 'relief'
+      sunHour: 14.5,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      faces: [],
+      customFaces: null,
+      refImg: new Image(),
+      animId: null
+    };
+
+    // Helper: push shaded 3D box (6 quads) into face list
+    function addBox(faces, cx, cy, cz, sx, sy, sz, color, tag = "body") {
+      const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+      const v = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ];
+      const quads = [
+        [0, 1, 2, 3], // bottom
+        [4, 7, 6, 5], // top
+        [0, 4, 5, 1], // front
+        [2, 6, 7, 3], // back
+        [0, 3, 7, 4], // left
+        [1, 5, 6, 2]  // right
+      ];
+      quads.forEach((q) => {
+        faces.push({ pts: q.map((i) => v[i]), color, tag });
+      });
+    }
+
+    // Helper: push hipped terracotta roof
+    function addHippedRoof(faces, cx, cy, czBase, sx, sy, height, ridgeLen, color, tag = "roof") {
+      const hx = sx / 2, hy = sy / 2, hr = Math.min(hx * 0.75, ridgeLen / 2);
+      const b0 = [cx - hx, cy - hy, czBase];
+      const b1 = [cx + hx, cy - hy, czBase];
+      const b2 = [cx + hx, cy + hy, czBase];
+      const b3 = [cx - hx, cy + hy, czBase];
+      const r0 = [cx - hr, cy, czBase + height];
+      const r1 = [cx + hr, cy, czBase + height];
+
+      faces.push({ pts: [b0, b1, r1, r0], color, tag });
+      faces.push({ pts: [b1, b2, r1], color, tag });
+      faces.push({ pts: [b2, b3, r0, r1], color, tag });
+      faces.push({ pts: [b3, b0, r0], color, tag });
+      faces.push({ pts: [b0, b3, b2, b1], color: "#5e3d2b", tag });
+    }
+
+    // Procedural Architectural Typologies matching our renders
+    function buildArchitecturalModel(typology) {
+      const f = [];
+      // Ground garden plane
+      addBox(f, 0, 0, -0.08, 6.4, 5.2, 0.16, "#4f6b3a", "ground");
+
+      if (typology === "villa") {
+        // Pool + Brick deck
+        addBox(f, 0, -1.65, 0.03, 3.6, 1.35, 0.08, "#9c533c", "ground");
+        addBox(f, 0, -1.65, 0.06, 3.1, 0.92, 0.06, "#3a94aa", "water");
+        // Ground plinth & floor
+        addBox(f, 0, 0.45, 0.12, 3.5, 2.2, 0.24, "#cfc7b8", "base");
+        addBox(f, 0, 0.65, 0.74, 3.2, 1.75, 1.0, "#ebe4d6", "wall");
+        // Lower colonnade pillars
+        [-1.35, -0.45, 0.45, 1.35].forEach((px) => {
+          addBox(f, px, -0.32, 0.74, 0.14, 0.14, 1.0, "#f2ece0", "pillar");
+        });
+        // French doors accents
+        [-0.9, 0, 0.9].forEach((dx) => {
+          addBox(f, dx, -0.23, 0.68, 0.52, 0.05, 0.78, "#6a8363", "accent");
+        });
+        // Second floor slab & verandah
+        addBox(f, 0, 0.48, 1.28, 3.5, 2.15, 0.1, "#e5ddd0", "floor2");
+        addBox(f, 0, 0.68, 1.82, 3.2, 1.7, 0.98, "#ebe4d6", "floor2");
+        // Timber verandah rail & posts
+        addBox(f, 0, -0.53, 1.5, 3.44, 0.06, 0.34, "#74492d", "timber");
+        [-1.55, -0.52, 0.52, 1.55].forEach((px) => {
+          addBox(f, px, -0.53, 1.82, 0.1, 0.1, 0.98, "#6b4227", "timber");
+        });
+        // Lower verandah eaves + Main hipped terracotta roof
+        addHippedRoof(f, 0, -0.15, 2.24, 3.65, 1.05, 0.42, 2.8, "#9b4e38", "roof");
+        addHippedRoof(f, 0, 0.68, 2.31, 3.65, 2.1, 0.88, 2.0, "#914732", "roof");
+      } else if (typology === "courtyard") {
+        // Paved stone courtyard
+        addBox(f, 0, -0.8, 0.04, 4.8, 2.2, 0.08, "#8c8980", "ground");
+        // Main stepped wing
+        addBox(f, -0.35, 0.75, 0.65, 3.3, 1.6, 1.3, "#e9e2d6", "wall");
+        addBox(f, -0.35, 0.75, 1.68, 3.2, 1.5, 0.85, "#ede7dc", "floor2");
+        // Bell lookout tower
+        addBox(f, 1.45, 0.85, 1.28, 0.95, 1.1, 2.55, "#e6dfd3", "floor2");
+        addHippedRoof(f, 1.45, 0.85, 2.56, 1.18, 1.32, 0.55, 0.25, "#924a35", "roof");
+        // Lower arched portico
+        addBox(f, -0.55, -0.25, 0.52, 2.7, 0.65, 1.04, "#e3dcd0", "wall");
+        [-1.5, -0.9, -0.3, 0.3].forEach((ax) => {
+          addBox(f, ax, -0.58, 0.45, 0.36, 0.06, 0.72, "#3c352f", "accent");
+        });
+        addHippedRoof(f, -0.55, -0.25, 1.04, 2.9, 0.85, 0.38, 2.1, "#9a513b", "roof");
+        addHippedRoof(f, -0.35, 0.75, 2.1, 3.55, 1.85, 0.76, 2.1, "#934b36", "roof");
+        // Entry compound wall
+        addBox(f, 1.85, -1.25, 0.42, 1.1, 0.14, 0.84, "#e5ded2", "wall");
+      } else if (typology === "resort") {
+        // Laterite terrace & pool + cabana
+        addBox(f, 0, -1.5, 0.04, 4.4, 1.6, 0.08, "#948f82", "ground");
+        addBox(f, -0.45, -1.52, 0.08, 2.9, 0.95, 0.06, "#328da6", "water");
+        addBox(f, 1.65, -1.5, 0.42, 1.05, 0.95, 0.72, "#e4ddd0", "wall");
+        addHippedRoof(f, 1.65, -1.5, 0.78, 1.3, 1.2, 0.45, 0.4, "#8a6842", "roof");
+        // Laterite plinth
+        addBox(f, 0, 0.5, 0.28, 4.1, 1.8, 0.56, "#a65434", "base");
+        // 3-4 storey body
+        addBox(f, 0, 0.55, 1.56, 3.85, 1.55, 2.0, "#ece6db", "floor2");
+        // Central Jali & brick core
+        addBox(f, 0, -0.25, 1.56, 0.72, 0.12, 2.0, "#a04f38", "accent");
+        // Cantilevered balcony slabs
+        [0.95, 1.55, 2.15].forEach((bz) => {
+          [-1.2, 1.2].forEach((bx) => {
+            addBox(f, bx, -0.38, bz, 1.1, 0.42, 0.08, "#dfd7c8", "floor2");
+          });
+        });
+        addHippedRoof(f, 0, 0.55, 2.56, 4.25, 1.95, 0.8, 2.6, "#9e513a", "roof");
+      } else if (typology === "verandah") {
+        // Pool & lawn in front
+        addBox(f, 0, -1.2, 0.04, 4.6, 1.8, 0.08, "#3e92a7", "water");
+        // Slate deck & plinth
+        addBox(f, 0, 0.55, 0.14, 4.4, 2.0, 0.28, "#4c5256", "base");
+        // Back wall with bi-fold doors
+        addBox(f, -1.5, 1.35, 0.9, 1.2, 0.22, 1.45, "#eae3d6", "wall");
+        addBox(f, 1.5, 1.35, 0.9, 1.2, 0.22, 1.45, "#eae3d6", "wall");
+        addBox(f, 0, 1.35, 0.9, 1.7, 0.12, 1.35, "#835432", "timber");
+        // Columns & Timber balustrade
+        [-1.85, -0.62, 0.62, 1.85].forEach((cx) => {
+          addBox(f, cx, -0.28, 0.92, 0.16, 0.16, 1.35, "#6b4328", "timber");
+        });
+        addBox(f, 0, -0.28, 0.52, 3.85, 0.08, 0.42, "#784c2f", "timber");
+        // Wicker seating blocks
+        addBox(f, -0.8, 0.45, 0.45, 0.65, 0.65, 0.36, "#b9915f", "accent");
+        addBox(f, 0.8, 0.45, 0.45, 0.65, 0.65, 0.36, "#b9915f", "accent");
+        addBox(f, 0, 0.45, 0.38, 0.55, 0.42, 0.22, "#9a7347", "accent");
+        // Verandah pitched timber roof
+        addHippedRoof(f, 0, 0.55, 1.62, 4.65, 2.25, 0.72, 3.2, "#924a36", "roof");
+      } else {
+        // Interior Bathroom / Sanctuary Cutaway
+        addBox(f, 0, 0, 0.08, 3.2, 2.8, 0.16, "#b8ac99", "base");
+        // Back & side plaster walls (cutaway front/right)
+        addBox(f, 0, 1.32, 1.1, 3.2, 0.18, 1.9, "#7d8e73", "wall");
+        addBox(f, -1.51, 0, 1.1, 0.18, 2.8, 1.9, "#899a7f", "wall");
+        // Curved/sculpted shower partition
+        addBox(f, 0.55, 0.25, 0.85, 0.14, 1.35, 1.4, "#dfd5c3", "floor2");
+        // Vanity cabinet & mirror
+        addBox(f, -1.12, -0.2, 0.48, 0.62, 1.45, 0.64, "#54664e", "accent");
+        addBox(f, -1.39, -0.2, 1.18, 0.06, 0.9, 0.82, "#a7c1c9", "water");
+        // Window opening on back wall
+        addBox(f, -0.2, 1.22, 1.15, 0.95, 0.08, 0.85, "#cfe5ec", "water");
+        // Timber rafters & lifted roof cap
+        [-1.0, -0.35, 0.35, 1.0].forEach((rx) => {
+          addBox(f, rx, 0, 2.08, 0.1, 2.8, 0.12, "#573926", "roof");
+        });
+        addBox(f, 0, 0, 2.22, 3.4, 3.0, 0.14, "#b86b3f", "roof");
+      }
+      return f;
+    }
+
+    // Minimal Wavefront .OBJ parser so architects can load custom .obj models!
+    function parseOBJ(text) {
+      const verts = [];
+      const faces = [];
+      const lines = text.split(/\r?\n/);
+      let min = [Infinity, Infinity, Infinity];
+      let max = [-Infinity, -Infinity, -Infinity];
+
+      for (const raw of lines) {
+        const line = raw.trim();
+        if (line.startsWith("v ")) {
+          const p = line.split(/\s+/).slice(1).map(Number);
+          if (p.length >= 3) {
+            verts.push([p[0], p[2], p[1]]); // Y-up -> Z-up
+            for (let k = 0; k < 3; k++) {
+              min[k] = Math.min(min[k], verts[verts.length - 1][k]);
+              max[k] = Math.max(max[k], verts[verts.length - 1][k]);
+            }
+          }
+        } else if (line.startsWith("f ")) {
+          const idx = line.split(/\s+/).slice(1).map((tok) => parseInt(tok.split("/")[0], 10) - 1);
+          if (idx.length >= 3 && idx.every((i) => i >= 0 && i < verts.length)) {
+            faces.push(idx);
+          }
+        }
+      }
+      if (!verts.length || !faces.length) return null;
+
+      const cx = (min[0] + max[0]) / 2;
+      const cy = (min[1] + max[1]) / 2;
+      const cz = min[2];
+      const span = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]) || 1;
+      const scale = 3.8 / span;
+
+      // Limit face count for smooth real-time 60fps canvas rendering
+      const step = faces.length > 4500 ? Math.ceil(faces.length / 4500) : 1;
+      const out = [];
+      for (let i = 0; i < faces.length; i += step) {
+        out.push({
+          pts: faces[i].map((vi) => [
+            (verts[vi][0] - cx) * scale,
+            (verts[vi][1] - cy) * scale,
+            (verts[vi][2] - cz) * scale
+          ]),
+          color: "#e6dfd2",
+          tag: "obj"
+        });
+      }
+      return out;
+    }
+
+    function shadeHex(hex, factor, warmTint) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      let r = (num >> 16) & 255;
+      let g = (num >> 8) & 255;
+      let b = num & 255;
+      r = Math.min(255, Math.max(0, Math.round(r * factor + warmTint * 18)));
+      g = Math.min(255, Math.max(0, Math.round(g * factor + warmTint * 7)));
+      b = Math.min(255, Math.max(0, Math.round(b * factor - warmTint * 8)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function resize3DCanvas() {
+      const stage = el("modelStage");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(stage.clientWidth * dpr));
+      canvas.height = Math.max(1, Math.floor(stage.clientHeight * dpr));
+    }
+
+    function render3DFrame() {
+      if (!viewer.open) return;
+
+      if (viewer.autoRotate && !viewer.dragging) {
+        viewer.yaw += 0.0055;
+      }
+      viewer.explode += (viewer.explodeTarget - viewer.explode) * 0.12;
+
+      const W = canvas.width;
+      const H = canvas.height;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Sun atmosphere gradient based on sunHour (6..20)
+      const sunNorm = (viewer.sunHour - 6) / 14; // 0..1
+      const sunAngle = (sunNorm - 0.5) * Math.PI * 0.9;
+      const warmTint = Math.sin(sunNorm * Math.PI) < 0.65 ? 1.0 : 0.25;
+      const dusk = Math.max(0, 1 - Math.sin(sunNorm * Math.PI) * 1.15);
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+      if (viewer.mode === "wireframe") {
+        skyGrad.addColorStop(0, "#0b1a2b");
+        skyGrad.addColorStop(1, "#08121e");
+      } else {
+        const topR = Math.round(32 + (1 - dusk) * 28 + warmTint * 16);
+        const topG = Math.round(36 + (1 - dusk) * 38);
+        const topB = Math.round(48 + (1 - dusk) * 52);
+        skyGrad.addColorStop(0, `rgb(${topR},${topG},${topB})`);
+        skyGrad.addColorStop(1, "#181614");
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle architectural grid floor
+      const cyRot = Math.cos(viewer.yaw), syRot = Math.sin(viewer.yaw);
+      const cpRot = Math.cos(viewer.pitch), spRot = Math.sin(viewer.pitch);
+      const camDist = 9.2 / viewer.zoom;
+      const fov = Math.min(W, H) * 0.95;
+
+      function project(pt, liftZ = 0) {
+        const x = pt[0], y = pt[1], z = pt[2] + liftZ - 0.85;
+        const x1 = x * cyRot - y * syRot;
+        const y1 = x * syRot + y * cyRot;
+        const y2 = y1 * cpRot - z * spRot;
+        const z2 = y1 * spRot + z * cpRot;
+        const depth = camDist + y2;
+        if (depth < 0.5) return null;
+        const s = fov / depth;
+        return {
+          sx: W / 2 + x1 * s,
+          sy: H / 2 - z2 * s,
+          depth
+        };
+      }
+
+      // Draw subtle architectural reference grid
+      ctx.strokeStyle = viewer.mode === "wireframe" ? "rgba(74, 173, 255, 0.14)" : "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1 * dpr;
+      for (let g = -4; g <= 4; g++) {
+        const a = project([g, -4, -0.15]);
+        const b = project([g, 4, -0.15]);
+        if (a && b) {
+          ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
+        }
+        const c = project([-4, g, -0.15]);
+        const d = project([4, g, -0.15]);
+        if (c && d) {
+          ctx.beginPath(); ctx.moveTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.stroke();
+        }
+      }
+
+      // Mode 3: 3D Render Relief (Interactive 3D tilted architectural frame with depth slab)
+      if (viewer.mode === "relief") {
+        const img = viewer.refImg;
+        const aspect = img.naturalWidth ? img.naturalWidth / img.naturalHeight : 1.5;
+        const pw = aspect >= 1 ? 2.4 : 2.4 * aspect;
+        const ph = aspect >= 1 ? 2.4 / aspect : 2.4;
+
+        // 3D frame slab behind image
+        const slab = [];
+        addBox(slab, 0, 0, 0.9, pw * 2.04, 0.22, ph * 2.04, "#2c2824", "slab");
+        const projSlab = slab.map((face) => {
+          const pts = face.pts.map((p) => project(p));
+          if (pts.some((p) => !p)) return null;
+          const avgD = pts.reduce((s, p) => s + p.depth, 0) / pts.length;
+          return { pts, avgD, color: face.color };
+        }).filter(Boolean).sort((a, b) => b.avgD - a.avgD);
+
+        projSlab.forEach((f) => {
+          ctx.beginPath();
+          f.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.closePath();
+          ctx.fillStyle = f.color;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.12)";
+          ctx.stroke();
+        });
+
+        // Draw perspective-mapped texture strips when facing front
+        if (img.complete && img.naturalWidth) {
+          const tl = project([-pw, -0.13, 0.9 + ph]);
+          const tr = project([pw, -0.13, 0.9 + ph]);
+          const bl = project([-pw, -0.13, 0.9 - ph]);
+          const br = project([pw, -0.13, 0.9 - ph]);
+          if (tl && tr && bl && br && Math.cos(viewer.yaw) > -0.25) {
+            const slices = 28;
+            for (let i = 0; i < slices; i++) {
+              const t0 = i / slices;
+              const t1 = (i + 1) / slices;
+              const x0Top = tl.sx + (tr.sx - tl.sx) * t0;
+              const y0Top = tl.sy + (tr.sy - tl.sy) * t0;
+              const x1Top = tl.sx + (tr.sx - tl.sx) * t1;
+              const y1Top = tl.sy + (tr.sy - tl.sy) * t1;
+              const x0Bot = bl.sx + (br.sx - bl.sx) * t0;
+              const y0Bot = bl.sy + (br.sy - bl.sy) * t0;
+
+              ctx.save();
+              ctx.beginPath();
+              ctx.moveTo(x0Top, y0Top);
+              ctx.lineTo(x1Top, y1Top);
+              ctx.lineTo(bl.sx + (br.sx - bl.sx) * t1, bl.sy + (br.sy - bl.sy) * t1);
+              ctx.lineTo(x0Bot, y0Bot);
+              ctx.closePath();
+              ctx.clip();
+
+              const sw = img.naturalWidth / slices;
+              const sx = i * sw;
+              const dx = x1Top - x0Top;
+              const dy = y1Top - y0Top;
+              const vx = x0Bot - x0Top;
+              const vy = y0Bot - y0Top;
+              ctx.transform(
+                dx / sw,
+                dy / sw,
+                vx / img.naturalHeight,
+                vy / img.naturalHeight,
+                x0Top,
+                y0Top
+              );
+              ctx.drawImage(img, sx, 0, sw + 0.5, img.naturalHeight, 0, 0, sw + 0.5, img.naturalHeight);
+              ctx.restore();
+            }
+          }
+        }
+      } else {
+        // Mode 1 & 2: Full 3D Architectural Massing / CAD Wireframe
+        const sunDir = [Math.sin(sunAngle), -0.65, 0.85];
+        const sunMag = Math.hypot(...sunDir);
+        sunDir[0] /= sunMag; sunDir[1] /= sunMag; sunDir[2] /= sunMag;
+
+        const sourceFaces = viewer.customFaces || viewer.faces;
+        const projected = [];
+
+        for (const face of sourceFaces) {
+          const lift = face.tag === "roof" ? viewer.explode * 1.15 : (face.tag === "floor2" ? viewer.explode * 0.35 : 0);
+          const pts = face.pts.map((p) => project(p, lift));
+          if (pts.some((p) => !p)) continue;
+
+          // Surface normal in world space
+          const a = face.pts[0], b = face.pts[1], c = face.pts[2];
+          const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+          const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          const avgDepth = pts.reduce((s, p) => s + p.depth, 0) / pts.length;
+          const dot = Math.max(0, nx * sunDir[0] + ny * sunDir[1] + nz * sunDir[2]);
+          const light = 0.42 + dot * (0.68 - dusk * 0.2);
+
+          projected.push({
+            pts,
+            avgDepth,
+            fill: shadeHex(face.color, light, warmTint * (1 - dusk * 0.5)),
+            tag: face.tag
+          });
+        }
+
+        projected.sort((a, b) => b.avgDepth - a.avgDepth);
+
+        for (const f of projected) {
+          ctx.beginPath();
+          f.pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.sx, p.sy) : ctx.lineTo(p.sx, p.sy)));
+          ctx.closePath();
+
+          if (viewer.mode === "wireframe") {
+            ctx.fillStyle = "rgba(18, 45, 74, 0.22)";
+            ctx.fill();
+            ctx.strokeStyle = f.tag === "roof" ? "#f59e0b" : (f.tag === "water" ? "#38bdf8" : "rgba(125, 211, 252, 0.72)");
+            ctx.lineWidth = 1.15 * dpr;
+            ctx.stroke();
+          } else {
+            ctx.fillStyle = f.fill;
+            ctx.fill();
+            ctx.strokeStyle = "rgba(25, 20, 16, 0.16)";
+            ctx.lineWidth = 0.85 * dpr;
+            ctx.stroke();
+          }
+        }
+      }
+
+      const yawDeg = Math.round(((viewer.yaw * 180 / Math.PI) % 360 + 360) % 360);
+      const pitchDeg = Math.round(viewer.pitch * 180 / Math.PI);
+      el("hudCoords").textContent = `Yaw ${yawDeg}° • Pitch ${pitchDeg}° • ${Math.round(viewer.zoom * 100)}%`;
+
+      viewer.animId = requestAnimationFrame(render3DFrame);
+    }
+
+    function open3DModal(idx) {
+      state.activeIndex = idx;
+      const r = RENDERS[idx];
+      viewer.open = true;
+      viewer.customFaces = null;
+      viewer.faces = buildArchitecturalModel(r.typology);
+      viewer.yaw = 0.62;
+      viewer.pitch = 0.42;
+      viewer.zoom = 1.05;
+      viewer.explode = 0;
+      viewer.explodeTarget = 0;
+      el("explodeRoofBtn").classList.remove("active");
+
+      el("modelTitle").textContent = `${r.title} — 3D Model`;
+      el("hudTypology").textContent = `Typology: ${r.category}`;
+      el("hudRefImg").src = thumbPath(r.file);
+      viewer.refImg.src = thumbPath(r.file);
+
+      modelModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      resize3DCanvas();
+      cancelAnimationFrame(viewer.animId);
+      render3DFrame();
+    }
+
+    function close3DModal() {
+      viewer.open = false;
+      cancelAnimationFrame(viewer.animId);
+      modelModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    el("closeModelModal").addEventListener("click", close3DModal);
+    modelModal.addEventListener("click", (e) => {
+      if (e.target === modelModal) close3DModal();
+    });
+    el("modelToInfoBtn").addEventListener("click", () => {
+      close3DModal();
+      openInfoModal(state.activeIndex);
+    });
+
+    // Pointer Orbit & Wheel Zoom
+    const stage = el("modelStage");
+    stage.addEventListener("pointerdown", (e) => {
+      if (e.target.closest(".hud-thumb-ref")) return;
+      viewer.dragging = true;
+      viewer.lastX = e.clientX;
+      viewer.lastY = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener("pointermove", (e) => {
+      if (!viewer.dragging) return;
+      const dx = e.clientX - viewer.lastX;
+      const dy = e.clientY - viewer.lastY;
+      viewer.lastX = e.clientX;
+      viewer.lastY = e.clientY;
+      viewer.yaw -= dx * 0.009;
+      viewer.pitch = Math.max(-0.2, Math.min(1.25, viewer.pitch + dy * 0.007));
+    });
+    stage.addEventListener("pointerup", () => { viewer.dragging = false; });
+    stage.addEventListener("pointercancel", () => { viewer.dragging = false; });
+    stage.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      viewer.zoom = Math.max(0.55, Math.min(2.4, viewer.zoom - e.deltaY * 0.001));
+    }, { passive: false });
+
+    // Mode Tabs & Controls
+    document.querySelectorAll("#modelModeTabs .mode-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#modelModeTabs .mode-tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        viewer.mode = tab.dataset.mode;
+      });
+    });
+
+    el("autoRotateBtn").addEventListener("click", function () {
+      viewer.autoRotate = !viewer.autoRotate;
+      this.classList.toggle("active", viewer.autoRotate);
+    });
+
+    el("explodeRoofBtn").addEventListener("click", function () {
+      viewer.explodeTarget = viewer.explodeTarget > 0 ? 0 : 1;
+      this.classList.toggle("active", viewer.explodeTarget > 0);
+    });
+
+    el("resetCamBtn").addEventListener("click", () => {
+      viewer.yaw = 0.62;
+      viewer.pitch = 0.42;
+      viewer.zoom = 1.05;
+      viewer.explodeTarget = 0;
+      el("explodeRoofBtn").classList.remove("active");
+    });
+
+    el("sunTimeSlider").addEventListener("input", (e) => {
+      viewer.sunHour = parseFloat(e.target.value);
+      const hrs = Math.floor(viewer.sunHour);
+      const mins = Math.round((viewer.sunHour - hrs) * 60);
+      el("sunTimeVal").textContent = `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
+    });
+
+    el("objUploadInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const parsed = parseOBJ(reader.result);
+        if (parsed) {
+          viewer.customFaces = parsed;
+          el("hudTypology").textContent = `Custom OBJ: ${file.name} (${parsed.length} faces)`;
+        } else {
+          alert("Could not read valid 3D polygon faces from that .obj file.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // =========================================================================
+    // 6. TOPBAR INTERACTIONS & KEYBOARD SHORTCUTS
+    // =========================================================================
+    const searchInput = el("searchInput");
+    const searchClear = el("searchClear");
+
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      searchClear.classList.toggle("visible", state.search.length > 0);
+      renderMasonry();
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      state.search = "";
+      searchClear.classList.remove("visible");
+      renderMasonry();
+    });
+
+    el("savedFilterBtn").addEventListener("click", function () {
+      state.savedOnly = !state.savedOnly;
+      this.classList.toggle("active", state.savedOnly);
+      renderMasonry();
+    });
+
+    el("densityToggleBtn").addEventListener("click", function () {
+      state.dense = !state.dense;
+      el("densityLabel").textContent = state.dense ? "Dense" : "Cozy";
+      this.classList.toggle("active", state.dense);
+      renderMasonry();
+    });
+
+    el("themeToggleBtn").addEventListener("click", () => {
+      state.dark = !state.dark;
+      document.documentElement.setAttribute("data-theme", state.dark ? "dark" : "light");
+      el("themeLabel").textContent = state.dark ? "Light" : "Dark";
+    });
+
+    el("resetAllBrand").addEventListener("click", (e) => {
+      e.preventDefault();
+      state.category = "All Renders";
+      state.search = "";
+      state.savedOnly = false;
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      el("savedFilterBtn").classList.remove("active");
+      renderCategoryChips();
+      renderMasonry();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (infoModal.classList.contains("open")) closeInfoModal();
+        if (modelModal.classList.contains("open")) close3DModal();
+      } else if (infoModal.classList.contains("open")) {
+        if (e.key === "ArrowLeft") stepInfoRender(-1);
+        if (e.key === "ArrowRight") stepInfoRender(1);
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      if (viewer.open) resize3DCanvas();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderMasonry, 140);
+    });
+
+    // Boot
+    savePinsToStorage();
+    renderCategoryChips();
+    renderMasonry();
+  </script>
+</body>
+</html>
